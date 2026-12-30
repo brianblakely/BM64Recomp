@@ -58,11 +58,17 @@ choco install make
 
 Now that you have the required files, you must build [N64Recomp](https://github.com/Mr-Wiseguy/N64Recomp) and run it to generate the C code to be compiled. The building instructions can be found [here](https://github.com/Mr-Wiseguy/N64Recomp?tab=readme-ov-file#building). That will build the executables: `N64Recomp` and `RSPRecomp` which you should copy to the root of the BM64Recomp repository.
 
-After that, go back to the repository root, and run the following commands:
+This fork uses Python 3 to generate the player model hooks and relocated data tables. On a fresh checkout, run the following commands from the repository root. The first pass creates the unpatched files used for analysis. Keep them separate from the final build.
+
 ```bash
 ./N64Recomp bm64.us.toml
+mv RecompiledFuncs tools/eightslots/.analysis
+python3 -I tools/eightslots/gen_patches.py
+./N64Recomp bm64.eightslots.toml
 ./RSPRecomp aspMain.toml
 ```
+
+On Windows PowerShell use `Move-Item` for the move and `python` for Python 3. If you already have a matching `tools/eightslots/.analysis` directory, start at the Python step. Rerun the generator and N64Recomp whenever the player hooks change.
 
 ## 5. Building the Project
 

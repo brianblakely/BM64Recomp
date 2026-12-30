@@ -127,6 +127,8 @@ HOOKS = [
     ("func_8023A104", 0x8023A158, CALL_PATCH.format("eightslots_read_extra_pads")),
     # patches/eightslots.c, with the registers kept for the hooked code.
     ("func_80245CDC", 0x80245CDC, CALL_PATCH.format("eightslots_before_spawn")),
+    # Latch the choice once for the twelve parts assembled by model_patches' hook.
+    ("g_SpawnPlayer", 0x802459BC, "if ((int32_t)ctx->r4 == 0) " + CALL_PATCH.format("eightslots_begin_player_spawn")),
     ("func_8023CA94", 0x8023CC3C, CALL_PATCH.format("eightslots_after_battle_setup")),
     # Every computer player plays at its own level (patches/eightslots.c); s0 = r16 is its AI state.
     ("func_80252D14", 0x80252D14, call_with_result("eightslots_ai_level", "ctx->r4 = ctx->r16;", "")),
@@ -490,6 +492,21 @@ def model_patches(p):
     addiu_s1_s3_recolored = 0x26710000 | (0x7F00 - 4)
     for vram in (0x80245B0C, 0x80245B64):
         p.replace("g_SpawnPlayer", vram, lw_s1_0x38_sp, addiu_s1_s3_recolored)
+
+    # Select the model only at the spawn loop's g_AssignModelParts call. Menus and battle
+    # results also load the white model, sometimes with the battle flag already cleared.
+    jal_assign = 0x0C000000 | ((0x802297B8 >> 2) & 0x03FFFFFF)
+    calls = [addr for addr in range(0x80245B0C, 0x80245CDC, 4)
+             if p.word_at("g_SpawnPlayer", addr) == jal_assign]
+    if len(calls) != 1:
+        raise ValueError(f"g_SpawnPlayer: expected one g_AssignModelParts call, found {len(calls)}")
+    call = calls[0]
+    # s3 is the player index. The file is in a1 unless the call's delay slot
+    # still has to copy it from s1 (move via or/addu).
+    delay = p.word_at("g_SpawnPlayer", call + 4)
+    model = "ctx->r17" if delay in (0x02202825, 0x02202821) else "ctx->r5"
+    HOOKS.append(("g_SpawnPlayer", call, "if ((int32_t)ctx->r19 == 0) " + call_with_result(
+        "eightslots_adventure_model", f"ctx->r4 = {model};", f"{model} = r;")))
 
 
 SLOT_FLAGS = 0x802AC714  # config block + 0xB4

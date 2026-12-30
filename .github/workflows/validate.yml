@@ -84,6 +84,9 @@ jobs:
       - name: Run N64Recomp & RSPRecomp
         run: |
           ./N64Recomp bm64.us.toml
+          mv RecompiledFuncs tools/eightslots/.analysis
+          python3 -I tools/eightslots/gen_patches.py
+          ./N64Recomp bm64.eightslots.toml
           ./RSPRecomp aspMain.toml
 
       - name: Build BM64Recomp
@@ -232,6 +235,9 @@ jobs:
       - name: Run N64Recomp & RSPRecomp
         run: |
           ./N64Recomp bm64.us.toml
+          mv RecompiledFuncs tools/eightslots/.analysis
+          python3 -I tools/eightslots/gen_patches.py
+          ./N64Recomp bm64.eightslots.toml
           ./RSPRecomp aspMain.toml
 
       - name: Build BM64Recomp
@@ -318,6 +324,9 @@ jobs:
       - name: Run N64Recomp & RSPRecomp
         run: |
           ./N64Recomp.exe bm64.us.toml
+          Move-Item RecompiledFuncs tools/eightslots/.analysis
+          python -I tools/eightslots/gen_patches.py
+          ./N64Recomp.exe bm64.eightslots.toml
           ./RSPRecomp.exe aspMain.toml
       - name: Build BM64Recomp
         run: |-
@@ -413,6 +422,9 @@ jobs:
       - name: Run N64Recomp & RSPRecomp
         run: |
           ./N64Recomp bm64.us.toml
+          mv RecompiledFuncs tools/eightslots/.analysis
+          python3 -I tools/eightslots/gen_patches.py
+          ./N64Recomp bm64.eightslots.toml
           ./RSPRecomp aspMain.toml
       - name: Build BM64Recomp
         run: |-

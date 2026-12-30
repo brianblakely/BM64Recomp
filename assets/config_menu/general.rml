@@ -97,7 +97,7 @@
                                 data-checked="quick_start_battle_mode"
                                 value="On"
                                 id="quick_start_battle_on"
-                                style="nav-up: #update_check_on"
+                                style="nav-up: #update_check_on; nav-down: #adventure_color"
                             />
                             <label class="config-option__tab-label" for="quick_start_battle_on">On</label>
 
@@ -109,9 +109,32 @@
                                 data-checked="quick_start_battle_mode"
                                 value="Off"
                                 id="quick_start_battle_off"
-                                style="nav-up: #update_check_off"
+                                style="nav-up: #update_check_off; nav-down: #adventure_color"
                             />
                             <label class="config-option__tab-label" for="quick_start_battle_off">Off</label>
+                        </div>
+                    </div>
+
+                    <div class="config-option" data-event-mouseover="set_cur_config_index(12)">
+                        <label class="config-option__title" for="adventure_color">Adventure Mode Color</label>
+                        <div class="config-option-dropdown">
+                            <select
+                                class="config-option-dropdown__select"
+                                id="adventure_color"
+                                data-value="adventure_color"
+                                data-event-focus="set_cur_config_index(12)"
+                                data-event-blur="set_cur_config_index(-1)"
+                                style="nav-up: #quick_start_battle_on; min-width: 220dp"
+                            >
+                                <option value="White">White</option>
+                                <option value="Black">Black</option>
+                                <option value="Red">Red</option>
+                                <option value="Blue">Blue</option>
+                                <option value="Green">Green</option>
+                                <option value="Yellow">Yellow</option>
+                                <option value="Purple">Purple</option>
+                                <option value="Orange">Orange</option>
+                            </select>
                         </div>
                     </div>
                 </div>
@@ -153,6 +176,9 @@
                     <p data-if="cur_config_index == 8">
                         Uses the save file's Custom Bomberman in adventure mode.
                         <br/>
+                    </p>
+                    <p data-if="cur_config_index == 12">
+                        Choose Bomberman's color for single-player Adventure mode. The change takes effect the next time you enter a room or stage. Battle mode and netplay keep their own colors.
                     </p>
                     <p data-if="cur_config_index == 11">
                         Starts the game straight in the <b>Battle</b> menu, without the intro and the title screen. Back from the Battle menu leads to the title screen as usual. In netplay the host's setting counts for everyone.

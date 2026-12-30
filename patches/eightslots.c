@@ -356,6 +356,24 @@ void eightslots_read_extra_pads(void) {
     load_extra_players();
 }
 
+// Read once on entry to g_SpawnPlayer so all twelve parts use the same model.
+static s32 sAdventureColor;
+
+void eightslots_begin_player_spawn(void) {
+    sAdventureColor = (GAME_FLAGS & GAME_FLAG_BATTLE) ? 0 : recomp_get_adventure_color();
+}
+
+// Called only for player 1 in g_SpawnPlayer. Keep the original model for battles
+// and custom parts, and let the file loader cache each color under its own ID.
+s32 eightslots_adventure_model(s32 fileID) {
+    if ((GAME_FLAGS & GAME_FLAG_BATTLE) || fileID != WHITE_BOMBER_MODEL ||
+        sAdventureColor <= 0 || sAdventureColor >= FIRST_EXTRA_SLOT + EXTRA_SLOTS) {
+        return fileID;
+    }
+    return sAdventureColor < FIRST_EXTRA_SLOT ? WHITE_BOMBER_MODEL + sAdventureColor
+                                             : RECOLORED_MODEL + sAdventureColor - FIRST_EXTRA_SLOT;
+}
+
 // Before the room's players spawn: the spawn loop takes every slot with a control type.
 // The test mod sets a bit per slot 4 to 7 to have it played by a human without the menu.
 #define EXTRA_HUMANS (*(volatile s32*)0x80707F24)

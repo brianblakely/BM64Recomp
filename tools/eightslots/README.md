@@ -89,7 +89,7 @@ Run the test: `build.sh`, build `testmod` with `-DPLAYERS_ADDRESS=0x80700000 -DA
 `test_battle.ps1 -Players 8`. `-DPRESET_EXTRA_WINS` sets the wins of slots 4 to 7 to 1 to 4 for a look at the HUD. `-DLOG_RIDE_TABLE` logs the lifted objects, `-DLOG_ENEMIES` the enemy pool and kind table, `-DLOG_EVERY=n` how often. `-DTEST_BOTS=0` turns the extra slots off (flag at 0x80707F20) for a 4-player
 comparison. `sweep_stages.sh` covers all stages.
 
-A mod must not hook a function that has a toml hook in `HOOKS` (func_80245CDC, func_8023CA94, func_8023EB28,
+A mod must not hook a function that has a toml hook in `HOOKS` (g_SpawnPlayer, func_80245CDC, func_8023CA94, func_8023EB28,
 func_8023F26C, func_8023A104, g_initRandom, func_80252D14, g_getRandomNumber, g_nextRandomDouble): the runtime rebuilds it from the ROM without the hook.
 
 ## Checked

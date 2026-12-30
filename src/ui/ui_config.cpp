@@ -16,6 +16,7 @@
 #include "core/ui_context.h"
 
 #include <algorithm>
+#include <atomic>
 
 ultramodern::renderer::GraphicsConfig new_options;
 Rml::DataModelHandle nav_help_model_handle;
@@ -289,9 +290,21 @@ struct ControlOptionsContext {
     zelda64::AimInvertMode analog_camera_invert_mode;
     zelda64::GenericOnOffOption update_check_mode;
     zelda64::GenericOnOffOption quick_start_battle_mode;
+    std::atomic<zelda64::AdventureColor> adventure_color{zelda64::AdventureColor::White};
 };
 
 ControlOptionsContext control_options_context;
+
+zelda64::AdventureColor zelda64::get_adventure_color() {
+    return control_options_context.adventure_color.load();
+}
+
+void zelda64::set_adventure_color(AdventureColor color) {
+    control_options_context.adventure_color.store(color);
+    if (general_model_handle) {
+        general_model_handle.DirtyVariable("adventure_color");
+    }
+}
 
 zelda64::GenericOnOffOption zelda64::get_update_check_mode() {
     return control_options_context.update_check_mode;
@@ -1277,6 +1290,13 @@ public:
         bind_option(constructor, "analog_camera_invert_mode", &control_options_context.analog_camera_invert_mode);
         bind_option(constructor, "update_check_mode", &control_options_context.update_check_mode);
         bind_option(constructor, "quick_start_battle_mode", &control_options_context.quick_start_battle_mode);
+        constructor.BindFunc("adventure_color",
+            [](Rml::Variant& out) { get_option(zelda64::get_adventure_color(), out); },
+            [](const Rml::Variant& in) {
+                zelda64::AdventureColor color;
+                set_option(color, in);
+                zelda64::set_adventure_color(color);
+            });
 
         general_model_handle = constructor.GetModelHandle();
     }

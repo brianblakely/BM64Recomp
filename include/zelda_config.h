@@ -67,6 +67,25 @@ namespace zelda64 {
         {zelda64::TargetingMode::Hold, "Hold"}
     });
 
+    // Ordered like the eight player models in patches/eightslots.c.
+    enum class AdventureColor {
+        White, Black, Red, Blue, Green, Yellow, Purple, Orange, OptionCount
+    };
+
+    NLOHMANN_JSON_SERIALIZE_ENUM(AdventureColor, {
+        {AdventureColor::White, "White"},
+        {AdventureColor::Black, "Black"},
+        {AdventureColor::Red, "Red"},
+        {AdventureColor::Blue, "Blue"},
+        {AdventureColor::Green, "Green"},
+        {AdventureColor::Yellow, "Yellow"},
+        {AdventureColor::Purple, "Purple"},
+        {AdventureColor::Orange, "Orange"}
+    });
+
+    AdventureColor get_adventure_color();
+    void set_adventure_color(AdventureColor color);
+
     // Settings > General: the launcher looks for a new release at start (include/updater.h).
     GenericOnOffOption get_update_check_mode();
     void set_update_check_mode(GenericOnOffOption mode);

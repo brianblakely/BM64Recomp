@@ -193,6 +193,12 @@ extern "C" void recomp_get_infinite_credits(uint8_t* rdram, recomp_context* ctx)
     _return(ctx, netplay::cheat(5, static_cast<int>(zelda64::get_infinite_credits())));
 }
 
+extern "C" void recomp_get_adventure_color(uint8_t* rdram, recomp_context* ctx) {
+    // A local appearance setting must never change the file cache in a lockstep session.
+    const auto color = netplay::in_game() ? zelda64::AdventureColor::White : zelda64::get_adventure_color();
+    _return(ctx, static_cast<int>(color));
+}
+
 extern "C" void recomp_get_quick_start_battle(uint8_t* rdram, recomp_context* ctx) {
     // In netplay every PC boots the way the host's setting says.
     _return(ctx, netplay::cheat(8, static_cast<int>(zelda64::get_quick_start_battle_mode() == zelda64::GenericOnOffOption::On)));
