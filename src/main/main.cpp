@@ -679,6 +679,7 @@ int main(int argc, char** argv) {
     REGISTER_FUNC(recomp_get_infinite_lives);
     REGISTER_FUNC(recomp_get_quick_start_battle);
     REGISTER_FUNC(recomp_get_adventure_color);
+    REGISTER_FUNC(recomp_get_custom_bomberman_mode);
     REGISTER_FUNC(recomp_get_extra_pads);
     REGISTER_FUNC(recomp_netplay_sync);
     REGISTER_FUNC(recomp_netplay_rng_seed);

@@ -199,6 +199,11 @@ extern "C" void recomp_get_adventure_color(uint8_t* rdram, recomp_context* ctx) 
     _return(ctx, static_cast<int>(color));
 }
 
+extern "C" void recomp_get_custom_bomberman_mode(uint8_t* rdram, recomp_context* ctx) {
+    const bool enabled = zelda64::get_custom_bomberman_mode() == zelda64::CustomBombermanMode::On;
+    _return(ctx, static_cast<int>(enabled && !netplay::in_game()));
+}
+
 extern "C" void recomp_get_quick_start_battle(uint8_t* rdram, recomp_context* ctx) {
     // In netplay every PC boots the way the host's setting says.
     _return(ctx, netplay::cheat(8, static_cast<int>(zelda64::get_quick_start_battle_mode() == zelda64::GenericOnOffOption::On)));

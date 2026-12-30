@@ -51,6 +51,14 @@ namespace zelda64 {
         OptionCount
     };
 
+    NLOHMANN_JSON_SERIALIZE_ENUM(CustomBombermanMode, {
+        {CustomBombermanMode::Off, "Off"},
+        {CustomBombermanMode::On, "On"}
+    });
+
+    CustomBombermanMode get_custom_bomberman_mode();
+    void set_custom_bomberman_mode(CustomBombermanMode mode);
+
     NLOHMANN_JSON_SERIALIZE_ENUM(zelda64::FilmGrainMode, {
         {zelda64::FilmGrainMode::On, "On"},
         {zelda64::FilmGrainMode::Off, "Off"}

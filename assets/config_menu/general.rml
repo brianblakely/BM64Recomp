@@ -124,7 +124,7 @@
                                 data-value="adventure_color"
                                 data-event-focus="set_cur_config_index(12)"
                                 data-event-blur="set_cur_config_index(-1)"
-                                style="nav-up: #quick_start_battle_on; min-width: 220dp"
+                                style="nav-up: #quick_start_battle_on; nav-down: #custom_bomberman_mode_on; min-width: 220dp"
                             >
                                 <option value="White">White</option>
                                 <option value="Black">Black</option>
@@ -135,6 +135,35 @@
                                 <option value="Purple">Purple</option>
                                 <option value="Orange">Orange</option>
                             </select>
+                        </div>
+                    </div>
+
+                    <div class="config-option" data-event-mouseover="set_cur_config_index(8)">
+                        <label class="config-option__title">Adventure Mode Custom Outfit</label>
+                        <div class="config-option__list">
+                            <input
+                                type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(8)"
+                                name="custom_bomberman_mode"
+                                data-checked="custom_bomberman_mode"
+                                value="On"
+                                id="custom_bomberman_mode_on"
+                                style="nav-up: #adventure_color"
+                            />
+                            <label class="config-option__tab-label" for="custom_bomberman_mode_on">On</label>
+
+                            <input
+                                type="radio"
+                                data-event-blur="set_cur_config_index(-1)"
+                                data-event-focus="set_cur_config_index(8)"
+                                name="custom_bomberman_mode"
+                                data-checked="custom_bomberman_mode"
+                                value="Off"
+                                id="custom_bomberman_mode_off"
+                                style="nav-up: #adventure_color"
+                            />
+                            <label class="config-option__tab-label" for="custom_bomberman_mode_off">Off</label>
                         </div>
                     </div>
                 </div>
@@ -174,8 +203,9 @@
                         Inverts the Y axis aiming controls. <b>On</b> is the default and matches the original game.
                     </p>
                     <p data-if="cur_config_index == 8">
-                        Uses the save file's Custom Bomberman in adventure mode.
-                        <br/>
+                        Wear the outfit saved in <b>Custom Bomberman</b> in single-player Adventure mode. Enter a new room or reload the stage to apply changes.
+                        <br/><br/>
+                        With no parts equipped, Bomberman keeps your Adventure Mode Color. Battle mode and netplay are unchanged.
                     </p>
                     <p data-if="cur_config_index == 12">
                         Choose Bomberman's color for single-player Adventure mode. The change takes effect the next time you enter a room or stage. Battle mode and netplay keep their own colors.

@@ -356,11 +356,15 @@ void eightslots_read_extra_pads(void) {
     load_extra_players();
 }
 
-// Read once on entry to g_SpawnPlayer so all twelve parts use the same model.
+// Latch the appearance before the base model is assembled. The slot register
+// has already been restored by the time the return hook runs.
 static s32 sAdventureColor;
+static s32 sWearAdventureOutfit;
 
-void eightslots_begin_player_spawn(void) {
-    sAdventureColor = (GAME_FLAGS & GAME_FLAG_BATTLE) ? 0 : recomp_get_adventure_color();
+void eightslots_begin_player_spawn(s32 slot) {
+    s32 adventure = slot == 0 && !(GAME_FLAGS & GAME_FLAG_BATTLE);
+    sAdventureColor = adventure ? recomp_get_adventure_color() : 0;
+    sWearAdventureOutfit = adventure && recomp_get_custom_bomberman_mode();
 }
 
 // Called only for player 1 in g_SpawnPlayer. Keep the original model for battles
@@ -372,6 +376,43 @@ s32 eightslots_adventure_model(s32 fileID) {
     }
     return sAdventureColor < FIRST_EXTRA_SLOT ? WHITE_BOMBER_MODEL + sAdventureColor
                                              : RECOLORED_MODEL + sAdventureColor - FIRST_EXTRA_SLOT;
+}
+
+// The save's Custom Bomberman selection starts at 0x8008E5A8 in the save block.
+// The game expects four set IDs in head, body, arms, legs order (0 = none).
+extern s32 D_8008E570[];
+#define SAVED_OUTFIT (&D_8008E570[14])
+#define OUTFIT_PARTS 4
+#define LAST_OUTFIT_SET 10 // Gold
+s32 g_InitPlayerAssetPointers(SlotModel* model, s32 count);
+void g_LoadCustomParts(s32 player, s32 part, s32 set);
+
+void eightslots_finish_player_spawn(void) {
+    if (!sWearAdventureOutfit) {
+        return;
+    }
+    sWearAdventureOutfit = 0;
+    SlotActor* actor = g_Players[0].actor;
+    if ((GAME_FLAGS & GAME_FLAG_BATTLE) || actor == NULL || actor->model == NULL) {
+        return;
+    }
+
+    s32 parts[OUTFIT_PARTS];
+    s32 equipped = 0;
+    for (s32 i = 0; i < OUTFIT_PARTS; i++) {
+        s32 set = SAVED_OUTFIT[i];
+        parts[i] = set > 0 && set <= LAST_OUTFIT_SET ? set : 0;
+        equipped |= parts[i];
+    }
+    if (!equipped) {
+        return; // Leave the selected Adventure color intact.
+    }
+
+    // Initialize the game's 15 attachment slots only after the base model is complete.
+    g_InitPlayerAssetPointers(actor->model, 15);
+    for (s32 i = 0; i < OUTFIT_PARTS; i++) {
+        g_LoadCustomParts(0, i, parts[i]);
+    }
 }
 
 // Before the room's players spawn: the spawn loop takes every slot with a control type.

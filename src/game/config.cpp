@@ -254,6 +254,7 @@ bool save_general_config(const std::filesystem::path& path) {
     config_json["update_check_mode"] = zelda64::get_update_check_mode();
     config_json["quick_start_battle_mode"] = zelda64::get_quick_start_battle_mode();
     config_json["adventure_color"] = zelda64::get_adventure_color();
+    config_json["custom_bomberman_mode"] = zelda64::get_custom_bomberman_mode();
 
     return save_json_with_backups(path, config_json);
 }
@@ -273,6 +274,7 @@ void set_general_settings_from_json(const nlohmann::json& config_json) {
     zelda64::set_update_check_mode(from_or_default(config_json, "update_check_mode", zelda64::GenericOnOffOption::On));
     zelda64::set_quick_start_battle_mode(from_or_default(config_json, "quick_start_battle_mode", zelda64::GenericOnOffOption::Off));
     zelda64::set_adventure_color(from_or_default(config_json, "adventure_color", zelda64::AdventureColor::White));
+    zelda64::set_custom_bomberman_mode(from_or_default(config_json, "custom_bomberman_mode", zelda64::CustomBombermanMode::Off));
 }
 
 bool load_general_config(const std::filesystem::path& path) {

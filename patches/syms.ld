@@ -99,4 +99,5 @@ recomp_level_shape = 0x8F00015C;
 recomp_save_extra_players = 0x8F000160;
 recomp_get_quick_start_battle = 0x8F000164;
 recomp_get_adventure_color = 0x8F000168;
+recomp_get_custom_bomberman_mode = 0x8F00016C;
 D_802A2C70 = 0x802A2C70;

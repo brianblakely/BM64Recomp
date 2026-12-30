@@ -291,6 +291,7 @@ struct ControlOptionsContext {
     zelda64::GenericOnOffOption update_check_mode;
     zelda64::GenericOnOffOption quick_start_battle_mode;
     std::atomic<zelda64::AdventureColor> adventure_color{zelda64::AdventureColor::White};
+    std::atomic<zelda64::CustomBombermanMode> custom_bomberman_mode{zelda64::CustomBombermanMode::Off};
 };
 
 ControlOptionsContext control_options_context;
@@ -303,6 +304,17 @@ void zelda64::set_adventure_color(AdventureColor color) {
     control_options_context.adventure_color.store(color);
     if (general_model_handle) {
         general_model_handle.DirtyVariable("adventure_color");
+    }
+}
+
+zelda64::CustomBombermanMode zelda64::get_custom_bomberman_mode() {
+    return control_options_context.custom_bomberman_mode.load();
+}
+
+void zelda64::set_custom_bomberman_mode(CustomBombermanMode mode) {
+    control_options_context.custom_bomberman_mode.store(mode);
+    if (general_model_handle) {
+        general_model_handle.DirtyVariable("custom_bomberman_mode");
     }
 }
 
@@ -1296,6 +1308,13 @@ public:
                 zelda64::AdventureColor color;
                 set_option(color, in);
                 zelda64::set_adventure_color(color);
+            });
+        constructor.BindFunc("custom_bomberman_mode",
+            [](Rml::Variant& out) { get_option(zelda64::get_custom_bomberman_mode(), out); },
+            [](const Rml::Variant& in) {
+                zelda64::CustomBombermanMode mode;
+                set_option(mode, in);
+                zelda64::set_custom_bomberman_mode(mode);
             });
 
         general_model_handle = constructor.GetModelHandle();
